@@ -953,3 +953,54 @@
   }
   .cinema-hero.cinema-split-hero .split-hero-visual img{object-position:84% center!important;}
 }
+
+
+/* NCS premium motion refinement: lightweight, transform/opacity only */
+.reveal-ready .insights-grid,
+.reveal-ready .faq-layout,
+.reveal-ready .faq-list,
+.reveal-ready .discipline-grid,
+.reveal-ready .home-work .section-head {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 560ms ease, transform 560ms cubic-bezier(.2,.7,.2,1);
+}
+.reveal-ready .insights-grid.is-visible,
+.reveal-ready .faq-layout.is-visible,
+.reveal-ready .faq-list.is-visible,
+.reveal-ready .discipline-grid.is-visible,
+.reveal-ready .home-work .section-head.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.insight-card {
+  transition: transform 240ms ease, box-shadow 240ms ease;
+}
+.insight-card img {
+  transition: transform 420ms cubic-bezier(.2,.7,.2,1);
+}
+.insight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(16,41,68,.10);
+}
+.insight-card:hover img { transform: scale(1.035); }
+.home-end-links a { transition: padding-left 220ms ease, color 220ms ease; }
+.home-end-links a:hover { padding-left: 8px; color: var(--navy); }
+.faq-item summary { transition: color 180ms ease; }
+.faq-item summary:hover { color: var(--gold2); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready .insights-grid,
+  .reveal-ready .faq-layout,
+  .reveal-ready .faq-list,
+  .reveal-ready .discipline-grid,
+  .reveal-ready .home-work .section-head,
+  .insight-card,
+  .insight-card img,
+  .home-end-links a,
+  .faq-item summary {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
