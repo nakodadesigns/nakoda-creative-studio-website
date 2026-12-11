@@ -1004,3 +1004,40 @@
     animation: none !important;
   }
 }
+
+
+/* NCS homepage hero entrance: subtle premium motion, without opacity gating LCP */
+.cinema-hero.cinema-full-art-hero {
+  overflow: hidden;
+}
+.cinema-hero.cinema-full-art-hero .hero-artwork {
+  transform-origin: 50% 50%;
+  animation: ncsHeroSettle 1100ms cubic-bezier(.2,.7,.2,1) both;
+}
+.cinema-hero.cinema-full-art-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(110deg, transparent 38%, rgba(230,177,15,.12) 50%, transparent 62%);
+  transform: translateX(-115%);
+  animation: ncsHeroSheen 1250ms 180ms ease-out both;
+}
+@keyframes ncsHeroSettle {
+  from { transform: scale(1.025); }
+  to { transform: scale(1); }
+}
+@keyframes ncsHeroSheen {
+  to { transform: translateX(115%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinema-hero.cinema-full-art-hero .hero-artwork {
+    animation: none !important;
+    transform: none !important;
+  }
+  .cinema-hero.cinema-full-art-hero::after {
+    animation: none !important;
+    display: none !important;
+  }
+}
