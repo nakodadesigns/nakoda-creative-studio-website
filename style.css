@@ -1041,3 +1041,148 @@
     display: none !important;
   }
 }
+
+
+/* NCS premium portfolio-led homepage hero */
+.ncs-portfolio-hero {
+  position: relative;
+  overflow: hidden;
+  background: #FEFAF5;
+  color: #0C2342;
+  padding: clamp(38px,5vw,76px) 0;
+}
+.ncs-portfolio-hero__inner {
+  width: min(1380px,94%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr);
+  align-items: center;
+  gap: clamp(28px,4vw,64px);
+}
+.ncs-portfolio-hero__copy { position: relative; z-index: 2; max-width: 570px; }
+.ncs-portfolio-hero__eyebrow {
+  margin: 0 0 18px;
+  color: #0C2342;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .2em;
+}
+.ncs-portfolio-hero__copy h1 {
+  margin: 0;
+  color: #0C2342;
+  font-size: clamp(48px,6.1vw,82px);
+  line-height: .98;
+  letter-spacing: -.055em;
+  font-weight: 800;
+}
+.ncs-portfolio-hero__copy h1 span { color: #E6B10F; }
+.ncs-portfolio-hero__description {
+  max-width: 470px;
+  margin: 24px 0 0;
+  color: #243B55;
+  font-size: clamp(15px,1.25vw,18px);
+  line-height: 1.65;
+}
+.ncs-portfolio-hero__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 28px;
+}
+.ncs-portfolio-hero__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid #E6B10F;
+  border-radius: 5px;
+  background: #E6B10F;
+  color: #0C2342;
+  font-size: 13px;
+  font-weight: 800;
+  transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease;
+}
+.ncs-portfolio-hero__button:hover {
+  transform: translateY(-2px);
+  background: #F0C43F;
+  box-shadow: 0 8px 22px rgba(12,35,66,.12);
+}
+.ncs-portfolio-hero__text-link {
+  color: #0C2342;
+  font-size: 13px;
+  font-weight: 800;
+}
+.ncs-portfolio-hero__text-link span { color: #B98900; margin-left: 5px; }
+.ncs-portfolio-hero__services {
+  margin: 30px 0 0;
+  color: #536477;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.8;
+}
+.ncs-portfolio-hero__visual {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #0C2342;
+  box-shadow: 0 18px 48px rgba(12,35,66,.14);
+  animation: ncsHeroVisualIn 850ms cubic-bezier(.2,.7,.2,1) both;
+}
+.ncs-portfolio-hero__visual img {
+  width: 100%;
+  height: clamp(320px,36vw,510px);
+  object-fit: cover;
+  object-position: center;
+}
+.ncs-portfolio-hero__visual-label {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 9px 12px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  background: rgba(12,35,66,.88);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.ncs-portfolio-hero__copy > * {
+  animation: ncsHeroCopyIn 650ms cubic-bezier(.2,.7,.2,1) both;
+}
+.ncs-portfolio-hero__copy > *:nth-child(2) { animation-delay: 80ms; }
+.ncs-portfolio-hero__copy > *:nth-child(3) { animation-delay: 150ms; }
+.ncs-portfolio-hero__copy > *:nth-child(4) { animation-delay: 220ms; }
+.ncs-portfolio-hero__copy > *:nth-child(5) { animation-delay: 280ms; }
+@keyframes ncsHeroCopyIn {
+  from { opacity: 0; transform: translateY(13px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ncsHeroVisualIn {
+  from { opacity: .65; transform: translateY(12px) scale(.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media(max-width:900px) {
+  .ncs-portfolio-hero__inner { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 24px; }
+  .ncs-portfolio-hero__copy h1 { font-size: clamp(44px,6vw,62px); }
+  .ncs-portfolio-hero__visual img { height: clamp(280px,42vw,400px); }
+}
+@media(max-width:680px) {
+  .ncs-portfolio-hero { padding: 34px 0 38px; }
+  .ncs-portfolio-hero__inner { grid-template-columns: 1fr; gap: 25px; }
+  .ncs-portfolio-hero__copy { max-width: none; }
+  .ncs-portfolio-hero__eyebrow { margin-bottom: 14px; }
+  .ncs-portfolio-hero__copy h1 { font-size: clamp(48px,13vw,66px); }
+  .ncs-portfolio-hero__description { margin-top: 17px; font-size: 15px; }
+  .ncs-portfolio-hero__actions { margin-top: 22px; gap: 17px; }
+  .ncs-portfolio-hero__services { margin-top: 20px; }
+  .ncs-portfolio-hero__visual img { height: clamp(230px,67vw,360px); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ncs-portfolio-hero__copy > *,
+  .ncs-portfolio-hero__visual { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .ncs-portfolio-hero__button { transition: none !important; }
+}
