@@ -1186,3 +1186,38 @@
   .ncs-portfolio-hero__visual { animation: none !important; opacity: 1 !important; transform: none !important; }
   .ncs-portfolio-hero__button { transition: none !important; }
 }
+
+
+/* Refined portfolio display: show real project artwork, not a second promotional hero */
+.ncs-portfolio-hero__inner{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(34px,5vw,78px)}
+.ncs-portfolio-hero__copy h1{font-size:clamp(52px,5.4vw,76px);line-height:1.02;letter-spacing:-.045em}
+.ncs-portfolio-hero__visual{
+  min-height:480px;display:grid;grid-template-columns:1.18fr .82fr;grid-template-rows:1fr 1fr;
+  gap:13px;padding:13px;background:#0C2342;border-radius:9px;overflow:hidden;
+  box-shadow:0 22px 54px rgba(12,35,66,.13);animation:ncsHeroVisualIn 750ms cubic-bezier(.2,.7,.2,1) both;
+}
+.ncs-project-tile{position:relative;display:block;min-width:0;min-height:0;overflow:hidden;border-radius:5px;background:#172f4d}
+.ncs-project-tile--main{grid-column:1;grid-row:1 / span 2}
+.ncs-project-tile--top{grid-column:2;grid-row:1}
+.ncs-project-tile--bottom{grid-column:2;grid-row:2}
+.ncs-project-tile img{width:100%;height:100%;min-height:0;object-fit:cover;transition:transform 450ms cubic-bezier(.2,.7,.2,1);filter:saturate(.96)}
+.ncs-project-tile:hover img{transform:scale(1.045)}
+.ncs-project-tile::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(12,35,66,.76));pointer-events:none}
+.ncs-project-tile span{position:absolute;z-index:1;left:15px;bottom:13px;color:#fff;font-size:12px;font-weight:800;letter-spacing:.02em}
+.ncs-portfolio-hero__stamp{
+ position:absolute;z-index:2;right:25px;top:25px;padding:9px 12px;border:1px solid rgba(230,177,15,.65);
+ background:#0C2342;color:#fff;font-size:9px;font-weight:800;line-height:1.35;letter-spacing:.12em
+}
+.ncs-portfolio-hero__stamp b{color:#E6B10F;font-size:14px;margin-left:5px}
+@media(max-width:900px){
+ .ncs-portfolio-hero__inner{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px}
+ .ncs-portfolio-hero__visual{min-height:390px;gap:9px;padding:9px}
+ .ncs-portfolio-hero__copy h1{font-size:clamp(46px,5.6vw,60px)}
+}
+@media(max-width:680px){
+ .ncs-portfolio-hero__inner{grid-template-columns:1fr;gap:28px}
+ .ncs-portfolio-hero__copy h1{font-size:clamp(50px,12vw,66px)}
+ .ncs-portfolio-hero__visual{min-height:clamp(310px,90vw,420px);gap:8px;padding:8px}
+ .ncs-project-tile span{left:10px;bottom:10px;font-size:10px}
+ .ncs-portfolio-hero__stamp{right:17px;top:17px;font-size:8px}
+}
